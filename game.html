@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>楚汉棋争 - 对战中</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dynamic-gradient-bg min-h-screen p-4 flex items-center justify-center font-sans">
+    <div class="container mx-auto max-w-6xl w-full">
+        <div class="glass-card p-4 md:p-6">
+            <!-- Header -->
+            <header class="flex flex-col sm:flex-row justify-between items-center mb-4">
+                <div class="mb-4 sm:mb-0 text-center sm:text-left">
+                    <h1 class="text-2xl font-bold text-gray-800 flex items-center">
+                        <i class="fas fa-chess-rook text-red-600 mr-2"></i>楚汉棋争
+                    </h1>
+                    <div class="flex items-center mt-2 text-sm">
+                        <span class="text-gray-600">房间:</span>
+                        <span id="roomCode" class="font-mono bg-gray-100 px-2 py-1 rounded ml-2 font-bold"></span>
+                        <div id="playerColor" class="ml-4 px-3 py-1 rounded-full text-white font-medium text-xs flex items-center"></div>
+                    </div>
+                </div>
+                <div id="gameStatus" class="p-3 rounded-lg font-medium text-center transition-all duration-300 w-full sm:w-auto">
+                    游戏初始化中...
+                </div>
+            </header>
+
+            <!-- Main Content: Board + Info Panel -->
+            <div class="flex flex-col lg:flex-row gap-6">
+                <!-- Chessboard -->
+                <div class="chessboard-container flex-grow flex items-center justify-center">
+                    <div id="chessboard-wrapper" class="relative">
+                        <div id="chessboard"></div>
+                        <div class="river">楚 河 漢 界</div>
+                    </div>
+                </div>
+
+                <!-- Info and Control Panel -->
+                <aside class="w-full lg:w-72 flex-shrink-0 space-y-4">
+                    <div class="bg-white/50 rounded-lg p-4 shadow-inner">
+                        <h2 class="font-bold text-lg text-gray-700 border-b pb-2 mb-3 flex items-center">
+                            <i class="fas fa-cogs mr-2"></i>操作面板
+                        </h2>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button id="undoBtn" class="btn btn-warning"><i class="fas fa-undo mr-2"></i>悔棋</button>
+                            <button id="surrenderBtn" class="btn btn-danger"><i class="fas fa-flag mr-2"></i>认输</button>
+                        </div>
+                    </div>
+                    <div class="bg-white/50 rounded-lg p-4 shadow-inner">
+                        <h2 class="font-bold text-lg text-gray-700 border-b pb-2 mb-3 flex items-center">
+                            <i class="fas fa-scroll mr-2"></i>对局规则
+                        </h2>
+                        <ul class="text-sm text-gray-600 space-y-2">
+                             <li class="flex items-start"><i class="fa-solid fa-chess-pawn text-red-500 mr-2 mt-1"></i><span>红方先行，轮流走子。</span></li>
+                             <li class="flex items-start"><i class="fa-solid fa-hand-pointer text-blue-500 mr-2 mt-1"></i><span>单击己方棋子选中，再单击目标位置移动。</span></li>
+                             <li class="flex items-start"><i class="fa-solid fa-hourglass-half text-yellow-500 mr-2 mt-1"></i><span>悔棋需对方同意后生效。</span></li>
+                             <li class="flex items-start"><i class="fa-solid fa-trophy text-green-500 mr-2 mt-1"></i><span>将死或对方认输则获胜。</span></li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal" class="modal-overlay">
+        <div id="modal-content" class="modal-content">
+            <!-- Content will be injected by JS -->
+        </div>
+    </div>
+
+    <script src="https://cdn.ably.io/lib/ably.min-1.2.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
